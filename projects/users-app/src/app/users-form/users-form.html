@@ -1,0 +1,52 @@
+<div class="container">
+    <h1 class="text-center">{{id ? 'Edit User' : 'Add New User'}}</h1>
+    <div class="text-right">
+       <a class="btn btn-link" routerLink="/users">Back to User List</a>
+    </div>
+    
+    <form class="form-horizontal" [formGroup]="userForm">
+        <div class="form-group">
+            <label for="firstName" class="control-label col-sm-4">First Name
+                <span class="text-danger">*</span>
+            </label>
+            <div class="col-sm-4">
+                <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                    placeholder="Enters First Name" />
+            </div>
+
+        </div>
+        <div class="form-group">
+            <label for="lastName" class="control-label col-sm-4">Last Name
+                <span class="text-danger">*</span>
+            </label>
+            <div class="col-sm-4">
+                <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                    placeholder="Enters Last Name" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="email" class="control-label col-sm-4">Email
+                <span class="text-danger">*</span>
+            </label>
+            <div class="col-sm-4">
+                <input type="email" class="form-control" id="email" formControlName="email"
+                    placeholder="Enters Email Address" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="gender" class="control-label col-sm-4">Gender</label>
+            <div class="col-sm-4">
+                <select class="form-control" id="gender" formControlName="gender">
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group text-center">
+            <button type="button" class="btn btn-primary " (click)="submitForm()"
+                [disabled]="userForm.invalid">Submit</button> |
+            <button type="reset" class="btn btn-warning" (click)="userForm.reset()">Reset</button>
+        </div>
+    </form>
+
+</div>

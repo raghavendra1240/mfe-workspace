@@ -1,0 +1,34 @@
+<h1 class="text-center">User List</h1>
+@let userStoreData = userStore.entities();
+<div class="container">
+  <div class="flex-container">
+   <p>Total Number of Users: {{userStoreData.length}}</p>
+   <a class="btn btn-link" [routerLink]="['user-form']"> Add New User</a>
+</div>
+@if (userStoreData.length > 0) {
+<div class="text-right ">
+      <span>Quick Filter: </span>
+      <input
+        type="text"
+        id="filter-text-box"
+        placeholder="Filter..."
+        (input)="onFilterTextBoxChanged()"
+      />
+ </div>
+ <div class="ag-theme-alpine">
+    <ag-grid-angular
+        [rowData]="userStoreData"
+        [columnDefs]="colDefs"
+        [pagination]="true"
+        [paginationAutoPageSize]="false"
+        theme="legacy"
+        (gridReady)="onGridReady($event)"
+        style="width: 100%; height: 500px;" />
+ </div>
+
+} @else {
+    <p class=" text-center alert alert-info">No users found.</p>
+}
+</div>
+
+
